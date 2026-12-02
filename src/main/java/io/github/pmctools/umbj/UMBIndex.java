@@ -262,18 +262,17 @@ public class UMBIndex
 					throw new UMBException("Observation probability type must have default size");
 				}
 			}
+			// player names can be omitted if there are fewer than 2 players
 			if (numPlayers > 1) {
 				checkFieldExists(playerNames, "playerNames");
+			}
+			if (playerNames != null) {
 				if (playerNames.size() != numPlayers) {
 					throw new UMBException("Player name list does not match number of players");
 				}
 				// check names are unique
 				if (!playerNames.stream().allMatch(new HashSet<>()::add)) {
 					throw new UMBException("Player names must be unique");
-				}
-			} else {
-				if (playerNames != null) {
-					throw new UMBException("Player names should be omitted in non-game models");
 				}
 			}
 		}
